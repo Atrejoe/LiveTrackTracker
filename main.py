@@ -2,6 +2,9 @@
 # [START gae_python38_app]
 # [START gae_python3_app]
 
+import logging
+import traceback
+
 from flask import Flask, request, redirect
 from werkzeug.middleware.proxy_fix import ProxyFix
 from google.cloud import ndb
@@ -22,6 +25,12 @@ app = Flask(__name__)
 # Wrap the app in middleware.
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=2)
 app.wsgi_app = ndb_wsgi_middleware(app.wsgi_app)
+
+@app.errorhandler(Exception)
+def handle_exception(e):
+    """Return full traceback for unhandled exceptions so errors are visible on GCP."""
+    logging.exception(e)
+    return traceback.format_exc(), 500, {'Content-Type': 'text/plain'}
 
 @app.route('/')
 def redirect_to_activity():
