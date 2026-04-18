@@ -38,6 +38,8 @@ def redirect_to_activity():
     visit = Visit(ip=request.remote_addr)
     visit.put_async()
     lastact = Activity.query().order(-Activity.date).fetch(1)
+    if not lastact:
+        return 'No activities have been registered yet.', 404
     return redirect(lastact[0].url)
 
 @app.route('/_ah/mail/<string:to_address>', methods=['POST'])
