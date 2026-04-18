@@ -2,7 +2,7 @@
 from email import message_from_bytes
 from re import compile as re_compile
 
-urlsearch = re_compile('"(http.*livetrack\.garmin\.com[a-zA-Z0-9\/-]*)"')
+urlsearch = re_compile(r'"(http.*livetrack\.garmin\.com[a-zA-Z0-9\/-]*)"')
 
 def get_livetrack_urls(email_data):
     ''' Search for and return livetrack urls from a livetrack notification email '''
