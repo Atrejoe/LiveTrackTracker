@@ -45,11 +45,14 @@ def redirect_to_activity():
 @app.route('/_ah/mail/<string:to_address>', methods=['POST'])
 def mail(to_address: str):
     """On received email, parse an activity URL and store it"""
+    logging.info('Received mail to %s (%d bytes)', to_address, len(request.data))
     urls = get_livetrack_urls(request.data)
+    logging.info('Found %d URL(s) in mail: %s', len(urls), urls)
 
     for url in urls:
         act = Activity(url=url)
         act.put()
+        logging.info('Stored activity URL: %s', url)
 
     return '', 204
 
